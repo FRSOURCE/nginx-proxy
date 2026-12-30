@@ -21,6 +21,12 @@ services:
       - certs:/etc/nginx/certs:ro
       - /var/run/docker.sock:/tmp/docker.sock:ro
     restart: unless-stopped
+    # access and error logs are rotated by size, so old lines are overwritten
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
     networks:
       - nginx-proxy
 
@@ -44,6 +50,12 @@ services:
       - acme:/etc/acme.sh
       - /var/run/docker.sock:/var/run/docker.sock:ro
     restart: unless-stopped
+    # access and error logs are rotated by size, so old lines are overwritten
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
     networks:
       - nginx-proxy
 
